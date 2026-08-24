@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0,
+               viewport-fit=cover">
 
 <title>I Love You Heart</title>
 
@@ -15,40 +19,93 @@
 html,
 body {
     margin: 0;
+    padding: 0;
+
     width: 100%;
     height: 100%;
+
     overflow: hidden;
+
     background: #000;
 }
 
 body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    /* Android safe viewport */
+    min-height: 100dvh;
 }
 
-/* Main container */
+/* =========================================
+   MAIN CONTAINER
+   ========================================= */
+
 #ui {
     position: relative;
+
     width: 100%;
     height: 100%;
+
+    height: 100dvh;
+
+    overflow: hidden;
 }
 
-/* Every individual "I love you" */
+
+/* =========================================
+   EVERY INDIVIDUAL "I LOVE YOU"
+   ========================================= */
+
 #ui .love {
+
     position: absolute;
 
     top: 50%;
     left: 50%;
 
-    width: 450px;
-    height: 450px;
+    /*
+        Responsive heart size.
 
-    margin: -225px 0 0 -225px;
+        On large screens it remains close
+        to the original 450px.
+
+        On smaller Android screens it scales
+        down automatically.
+    */
+    width: min(450px, 100vw);
+    height: min(450px, 100dvh);
+
+    /*
+        Center the responsive frame.
+    */
+    margin:
+        calc(min(450px, 100dvh) / -2)
+        0
+        0
+        calc(min(450px, 100vw) / -2);
 
     --i: 1;
+
+    /*
+        Prevent individual animated elements
+        from creating horizontal scrolling.
+    */
+    pointer-events: none;
 }
 
-/* Horizontal movement */
+
+/* =========================================
+   HORIZONTAL MOVEMENT
+   ========================================= */
+
 #ui .love_horizontal {
+
     animation:
         horizontal 10s infinite alternate ease-in-out;
 
@@ -56,8 +113,13 @@ body {
         calc(var(--i) * -300ms);
 }
 
-/* Vertical movement */
+
+/* =========================================
+   VERTICAL MOVEMENT
+   ========================================= */
+
 #ui .love_vertical {
+
     animation:
         vertical 20s infinite linear;
 
@@ -65,12 +127,20 @@ body {
         calc(var(--i) * -300ms);
 }
 
-/* Text itself */
+
+/* =========================================
+   TEXT ITSELF
+   ========================================= */
+
 #ui .love_word {
+
     position: absolute;
 
     color: #ea80b0;
 
+    /*
+        Original size retained.
+    */
     font-size: 1.4rem;
 
     letter-spacing: 2px;
@@ -97,7 +167,15 @@ body {
     }
 
     to {
-        transform: translateX(450px);
+
+        /*
+            Use the actual responsive frame width
+            instead of a fixed 450px.
+        */
+        transform:
+            translateX(
+                min(450px, 100vw)
+            );
     }
 
 }
@@ -110,15 +188,24 @@ body {
 @keyframes vertical {
 
     0% {
-        transform: translateY(180px);
+        transform:
+            translateY(
+                min(180px, 40dvh)
+            );
     }
 
     10% {
-        transform: translateY(45px);
+        transform:
+            translateY(
+                min(45px, 10dvh)
+            );
     }
 
     15% {
-        transform: translateY(4.5px);
+        transform:
+            translateY(
+                min(4.5px, 1dvh)
+            );
     }
 
     18% {
@@ -126,31 +213,52 @@ body {
     }
 
     20% {
-        transform: translateY(4.5px);
+        transform:
+            translateY(
+                min(4.5px, 1dvh)
+            );
     }
 
     22% {
-        transform: translateY(34.61538px);
+        transform:
+            translateY(
+                min(34.61538px, 7.7dvh)
+            );
     }
 
     24% {
-        transform: translateY(64.28571px);
+        transform:
+            translateY(
+                min(64.28571px, 14.3dvh)
+            );
     }
 
     25% {
-        transform: translateY(112.5px);
+        transform:
+            translateY(
+                min(112.5px, 25dvh)
+            );
     }
 
     26% {
-        transform: translateY(64.28571px);
+        transform:
+            translateY(
+                min(64.28571px, 14.3dvh)
+            );
     }
 
     28% {
-        transform: translateY(34.61538px);
+        transform:
+            translateY(
+                min(34.61538px, 7.7dvh)
+            );
     }
 
     30% {
-        transform: translateY(4.5px);
+        transform:
+            translateY(
+                min(4.5px, 1dvh)
+            );
     }
 
     32% {
@@ -158,41 +266,109 @@ body {
     }
 
     35% {
-        transform: translateY(4.5px);
+        transform:
+            translateY(
+                min(4.5px, 1dvh)
+            );
     }
 
     40% {
-        transform: translateY(45px);
+        transform:
+            translateY(
+                min(45px, 10dvh)
+            );
     }
 
     50% {
-        transform: translateY(180px);
+        transform:
+            translateY(
+                min(180px, 40dvh)
+            );
     }
 
     71% {
-        transform: translateY(428.57143px);
+        transform:
+            translateY(
+                min(428.57143px, 95.2dvh)
+            );
     }
 
     72.5% {
-        transform: translateY(441.17647px);
+        transform:
+            translateY(
+                min(441.17647px, 98dvh)
+            );
     }
 
     75% {
-        transform: translateY(450px);
+        transform:
+            translateY(
+                min(450px, 100dvh)
+            );
     }
 
     77.5% {
-        transform: translateY(441.17647px);
+        transform:
+            translateY(
+                min(441.17647px, 98dvh)
+            );
     }
 
     79% {
-        transform: translateY(428.57143px);
+        transform:
+            translateY(
+                min(428.57143px, 95.2dvh)
+            );
     }
 
     100% {
-        transform: translateY(180px);
+        transform:
+            translateY(
+                min(180px, 40dvh)
+            );
     }
 
+}
+
+
+/* =========================================
+   SMALL ANDROID PHONES
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    #ui .love_word {
+
+        /*
+            Slightly scale the text only when
+            the screen is very narrow.
+        */
+        font-size: clamp(
+            1rem,
+            4.5vw,
+            1.4rem
+        );
+
+        letter-spacing:
+            clamp(
+                1px,
+                0.5vw,
+                2px
+            );
+    }
+}
+
+
+/* =========================================
+   VERY SHORT SCREENS / LANDSCAPE PHONES
+   ========================================= */
+
+@media (max-height: 500px) {
+
+    #ui .love_word {
+        font-size: 1.1rem;
+        letter-spacing: 1.5px;
+    }
 }
 
 </style>
